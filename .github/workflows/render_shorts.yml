@@ -1,0 +1,44 @@
+name: Render Podcast Shorts
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: 'Batch directory to render (e.g. batches/fo583_sam_altman or batches/fo601_amd_vinay_sinha)'
+        required: true
+        default: 'batches/fo583_sam_altman'
+
+jobs:
+  render-clips:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg & yt-dlp
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -U yt-dlp
+
+      - name: Render Batch 1 (Sam Altman)
+        continue-on-error: true
+        run: python factory.py --batch batches/fo583_sam_altman
+
+      - name: Render Batch 2 (AMD India)
+        continue-on-error: true
+        run: python factory.py --batch batches/fo601_amd_vinay_sinha
+
+      - name: Upload Rendered MP4 Shorts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-podcast-shorts
+          path: batches/*/rendered_shorts/*.mp4
+          if-no-files-found: warn
