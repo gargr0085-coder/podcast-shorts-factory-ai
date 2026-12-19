@@ -1,0 +1,53 @@
+name: Daily 4-Agent Shorts Schedule
+
+on:
+  schedule:
+    - cron: '0 3 * * *'   # 08:30 IST — Podcast Clip #1
+    - cron: '30 7 * * *'  # 13:00 IST — Vedic Ayurveda Real-Visual Short
+    - cron: '30 12 * * *' # 18:00 IST — Obscura Files / Mystery Short
+    - cron: '0 16 * * *'  # 21:30 IST — Podcast Clip #2
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: 'Batch directory to run'
+        required: true
+        default: 'batches/vedic_ayurveda_hair'
+
+jobs:
+  run-agents:
+    runs-on: ubuntu-latest
+    env:
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      DEEPGRAM_API_KEY: ${{ secrets.DEEPGRAM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg & yt-dlp
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -U yt-dlp
+      - name: Run Research Agent
+        run: python agents/research_agent.py
+      - name: Run Visual Sourcing Agent (Ayurveda Batch)
+        continue-on-error: true
+        run: python agents/visual_sourcing_agent.py batches/vedic_ayurveda_hair
+      - name: Run Audio & SFX Agent (Ayurveda Batch)
+        continue-on-error: true
+        run: python agents/audio_sfx_agent.py batches/vedic_ayurveda_hair
+      - name: Render Short (when clips exist)
+        continue-on-error: true
+        run: |
+          if [ -d "batches/vedic_ayurveda_hair/clips" ] && [ "$(ls -A batches/vedic_ayurveda_hair/clips)" ]; then
+            python agents/editor_upload_agent.py batches/vedic_ayurveda_hair
+          else
+            echo "No clips present yet — add PEXELS_API_KEY secret or commit clips."
+          fi
+      - name: Upload Rendered Artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daily-shorts-output
+          path: batches/**/*.mp4
+          if-no-files-found: warn

@@ -1,0 +1,44 @@
+{
+  "company": "Obscura Files / Podcast-Shorts Factory AI",
+  "timezone": "Asia/Kolkata (IST)",
+  "youtube_daily_safety_cap": 4,
+  "stagger_hours": 4,
+  "schedules": [
+    {
+      "slot": "08:30 IST",
+      "cron_utc": "0 3 * * *",
+      "batch": "batches/fo583_sam_altman",
+      "type": "podcast_short",
+      "agent_chain": ["research_agent", "editor_upload_agent"]
+    },
+    {
+      "slot": "13:00 IST",
+      "cron_utc": "30 7 * * *",
+      "batch": "batches/vedic_ayurveda_hair",
+      "type": "real_visual_short",
+      "agent_chain": ["research_agent", "visual_sourcing_agent", "audio_sfx_agent", "editor_upload_agent"]
+    },
+    {
+      "slot": "18:00 IST",
+      "cron_utc": "30 12 * * *",
+      "batch": "batches/obscura_mystery_queue",
+      "type": "beyond_truth_style_short",
+      "agent_chain": ["research_agent", "visual_sourcing_agent", "audio_sfx_agent", "editor_upload_agent"]
+    },
+    {
+      "slot": "21:30 IST",
+      "cron_utc": "0 16 * * *",
+      "batch": "batches/fo601_amd_vinay_sinha",
+      "type": "podcast_short",
+      "agent_chain": ["research_agent", "editor_upload_agent"]
+    }
+  ],
+  "open_source_repos": {
+    "clipping": "https://github.com/NaufalRizqullah/opensource-clipping",
+    "multi_agent_podcast": "https://github.com/krakonjac300-pixel/podcast-shorts-factory",
+    "visual_sourcing": "https://github.com/CharlesPikachu/imagedl",
+    "image_scout": "https://github.com/resauce-dev/directus-image-scout",
+    "sound_effects": "https://github.com/vibe-motion/sound",
+    "ai_video_studio": "https://github.com/synvia-corp/Open-Higgsfield"
+  }
+}
