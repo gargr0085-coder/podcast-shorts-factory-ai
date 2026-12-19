@@ -1,0 +1,73 @@
+{
+  "slug": "vedic_ayurveda_hair",
+  "title": "The 3-Herb Vedic Ayurveda Ritual for Stronger Hair",
+  "format": "9:16 vertical (1080x1920)",
+  "duration_sec": 45,
+  "style": "Real-life live-action footage only — no cartoons, no 3D renders, warm natural daylight, tactile ASMR audio",
+  "youtube_title": "Stop Stripping Your Scalp: The 3-Herb Vedic Ayurveda Hair Ritual #shorts",
+  "scenes": [
+    {
+      "id": "01_hook_oil_pour",
+      "start": 0,
+      "end": 4,
+      "narration": "Modern shampoos strip your scalp. Ancient India knew something completely different.",
+      "on_screen_text": "STOP USING HARSH SHAMPOOS",
+      "footage_query": "golden herbal oil pouring brass bowl dark wood slow motion",
+      "sfx": "deep bass drop + thick oil pour"
+    },
+    {
+      "id": "02_three_herb_flatlay",
+      "start": 4,
+      "end": 10,
+      "narration": "For thousands of years, Vedic Ayurveda relied on a three-herb ritual before every single wash.",
+      "on_screen_text": "3-HERB VEDIC RITUAL",
+      "footage_query": "fresh green herbs amla fenugreek flat lay dark stone overhead",
+      "sfx": "soft linen rustle"
+    },
+    {
+      "id": "03_bhringraj_mortar",
+      "start": 10,
+      "end": 18,
+      "narration": "First: Bhringraj—known as the king of herbs—traditionally massaged warm to calm the scalp.",
+      "on_screen_text": "1. BHRINGRAJ (WARM OIL)",
+      "footage_query": "hands crushing green leaves stone mortar pestle close up",
+      "sfx": "crisp stone grinding ASMR"
+    },
+    {
+      "id": "04_amla_infusion",
+      "start": 18,
+      "end": 26,
+      "narration": "Second: Amla, packed with natural vitamin C, infused slowly with sesame or coconut oil.",
+      "on_screen_text": "2. AMLA INFUSION",
+      "footage_query": "oil simmering herbs iron pan kitchen warm light steam",
+      "sfx": "gentle oil sizzle"
+    },
+    {
+      "id": "05_shikakai_reetha",
+      "start": 26,
+      "end": 34,
+      "narration": "And third: Shikakai and Reetha—used for centuries as a gentle natural cleanser.",
+      "on_screen_text": "3. SHIKAKAI + REETHA",
+      "footage_query": "hands washing dried pods warm water copper bowl",
+      "sfx": "subtle water ripple"
+    },
+    {
+      "id": "06_scalp_massage",
+      "start": 34,
+      "end": 41,
+      "narration": "Warm the oil slightly, massage for five minutes before sleeping, and let nature work.",
+      "on_screen_text": "5-MIN SCALP MASSAGE",
+      "footage_query": "scalp massage fingers dark hair warm lamp evening",
+      "sfx": "slow ambient drone"
+    },
+    {
+      "id": "07_outro_dropper",
+      "start": 41,
+      "end": 45,
+      "narration": "Save this for your next wash day—and follow for more timeless wisdom.",
+      "on_screen_text": "SAVE FOR WASH DAY",
+      "footage_query": "amber dropper bottle herbal oil dark marble tray",
+      "sfx": "clean soft chime"
+    }
+  ]
+}
